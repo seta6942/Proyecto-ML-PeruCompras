@@ -202,3 +202,34 @@ RANGOS_TRABAJADORES = {
     "MAS DE 250" : (251, float("inf")),
 }
 TRABAJADORES_SIN_DATO = "SIN DATO"
+
+# Métricas de mercado y territoriales
+
+CSV_RESUMEN_CATALOGOS   = DIR_SALIDAS / "resumen_catalogos.csv"
+CSV_CONCENTRACION_ANUAL = DIR_SALIDAS / "concentracion_anual.csv"
+CSV_RESUMEN_REGIONAL    = DIR_SALIDAS / "resumen_regional.csv"
+
+REGION_NO_DETERMINADA = "NO DETERMINADO"
+AMBITO_LIMA     = "LIMA METROPOLITANA Y CALLAO"
+AMBITO_REGIONES = "REGIONES"
+
+# Agrupación geográfica convencional de los departamentos del Perú. Lima y
+# Callao forman su propio grupo porque concentran la mayoría de proveedores y
+# ocultarían la distribución en el resto del país.
+MACRORREGIONES = {
+    "LIMA Y CALLAO": ["LIMA", "CALLAO"],
+    "NORTE"        : ["TUMBES", "PIURA", "LAMBAYEQUE", "LA LIBERTAD", "CAJAMARCA", "ANCASH"],
+    "CENTRO"       : ["HUANUCO", "PASCO", "JUNIN", "HUANCAVELICA", "ICA", "AYACUCHO"],
+    "SUR"          : ["AREQUIPA", "MOQUEGUA", "TACNA", "PUNO", "CUSCO", "APURIMAC", "MADRE DE DIOS"],
+    "ORIENTE"      : ["AMAZONAS", "SAN MARTIN", "LORETO", "UCAYALI"],
+}
+
+# Umbrales del índice de Herfindahl-Hirschman (HHI, en escala 0 a 1) de las
+# guías de concentraciones horizontales del DOJ y la FTC de Estados Unidos
+# (2010), que en su escala de 0 a 10 000 usan 1 500 y 2 500.
+UMBRAL_HHI_MODERADO = 0.15
+UMBRAL_HHI_ALTO     = 0.25
+NIVELES_CONCENTRACION = ["NO CONCENTRADO", "MODERADO", "ALTO"]
+
+# Número de proveedores principales para la razón de concentración CR4
+N_PROVEEDORES_CR = 4
