@@ -288,3 +288,109 @@ HIPERPARAMETROS_PRONOSTICO = {
     "colsample_bytree": 0.8,
     "tree_method"     : "hist",
 }
+
+# Fase 5: modelo estrella para Power BI
+
+DIR_POWERBI = DIR_SALIDAS / "powerbi"
+
+# La tabla de hechos va en Parquet: con medio millón de órdenes, el CSV pesa
+# unos 115 MB (el Parquet, 20 MB) y Power BI tendría que convertir cada
+# columna al leerlo
+PARQUET_HECHOS_PBI = DIR_POWERBI / "Ordenes.parquet"
+
+# Plantilla del enlace público al PDF de cada orden. Power BI guarda solo el
+# número de la orden y arma el enlace al mostrarlo; así no carga medio millón
+# de textos de 110 caracteres.
+PLANTILLA_URL_ORDEN = (
+    "https://apps1.perucompras.gob.pe//OrdenCompra/obtenerPdfOrdenPublico?ID_OrdenCompra={id}&ImprimirCompleto=1"
+)
+PATRON_ID_ORDEN = r"ID_OrdenCompra=(\d+)"
+
+# Nombres cortos para los gráficos: los nombres oficiales llegan a 80
+# caracteres y no caben en un eje
+CATALOGOS_CORTOS = {
+    "COMPUTADORAS DE ESCRITORIO, COMPUTADORAS PORTATILES Y ESCANERES"                  : "Computadoras y escáneres",
+    "IMPRESORAS, CONSUMIBLES, REPUESTOS Y ACCESORIOS DE OFICINA"                       : "Impresoras y consumibles",
+    "UTILES DE ESCRITORIO, PAPELES Y CARTONES"                                         : "Útiles de escritorio",
+    "TUBERIAS, PINTURAS, CERAMICOS, SANITARIOS, ACCESORIOS, Y COMPLEMENTOS EN GENERAL" : "Tuberías, pinturas y sanitarios",
+    "MATERIALES E INSUMOS DE LIMPIEZA, PAPELES PARA ASEO Y LIMPIEZA"                   : "Limpieza y aseo",
+    "BIENES Y HERRAMIENTAS PARA USOS DIVERSOS"                                         : "Herramientas y bienes diversos",
+    "LLANTAS, NEUMATICOS Y ACCESORIOS"                                                 : "Llantas y neumáticos",
+    "MOBILIARIO EN GENERAL"                                                            : "Mobiliario",
+    "ACCESORIOS DOMESTICOS Y BIENES PARA USOS DIVERSOS"                                : "Accesorios domésticos",
+    "PRODUCTOS DE MADERA ASERRADA PARA USO ESTRUCTURAL Y PARA USO EN ENCOFRADOS"       : "Madera aserrada",
+    "EQUIPOS MULTIMEDIA Y ACCESORIOS"                                                  : "Equipos multimedia",
+    "ALIMENTOS PARA CONSUMO HUMANO"                                                    : "Alimentos",
+    "EQUIPOS DE AIRE ACONDICIONADO, SIMILARES Y ACCESORIOS"                            : "Aire acondicionado",
+    "BATERIAS, PILAS Y ACCESORIOS"                                                     : "Baterías y pilas",
+    "MATERIALES DE PROTECCION PARA LA SALUD"                                           : "Protección para la salud",
+    "LUMINARIAS, MATERIALES ELECTRICOS, Y CABLES ELECTRICOS"                           : "Luminarias y material eléctrico",
+    "BEBIDAS NO ALCOHOLICAS"                                                           : "Bebidas no alcohólicas",
+    "CEREALES, ACEITE, AZUCARES Y MENESTRAS"                                           : "Cereales, aceite y menestras",
+    "MAQUINAS, EQUIPOS Y HERRAMIENTAS PARA JARDINERIA, SILVICULTURA Y AGRICULTURA"     : "Jardinería y agricultura",
+    "MATERIAL DE PLASTICO, MATERIAL DE VIDRIO Y MATERIAL DE LABORATORIO CLINICO"       : "Material de laboratorio clínico",
+    "COMPONENTES PARA SISTEMAS FOTOVOLTAICOS"                                          : "Sistemas fotovoltaicos",
+    "CALZADO"                                                                          : "Calzado",
+    "CALZADO Y BOTAS"                                                                  : "Calzado y botas",
+    "CESPED SINTETICO"                                                                 : "Césped sintético",
+    "VESTIMENTA: I) FORMAL, II) DEPORTIVA Y III) DE FAENA"                             : "Vestimenta",
+    "MEDIDORES ELECTRONICOS Y CAJAS PORTAMEDIDOR"                                      : "Medidores electrónicos",
+    "DISPOSITIVOS Y ACCESORIOS PARA PROTECCION DE CIRCUITOS"                           : "Protección de circuitos",
+    "TUBOS HEMATOLOGICOS PARA LABORATORIO"                                             : "Tubos hematológicos",
+    "PANALES Y AFINES"                                                                 : "Pañales",
+    "DISPOSITIVO MEDICO DE DIAGNOSTICO IN VITRO"                                       : "Diagnóstico in vitro",
+    "OTROS CATALOGOS"                                                                  : "Otros catálogos",
+}
+
+# Código ISO 3166-2 de cada departamento y su celda en el mapa de cuadrícula
+# (fila, columna). La cuadrícula conserva la posición relativa de los
+# departamentos y les da a todos el mismo tamaño, así Tumbes o Callao se leen
+# igual que Loreto. Misma disposición que el dashboard de ProInnóvate.
+CODIGOS_DEPARTAMENTOS = {
+    "AMAZONAS": "AMA", "ANCASH": "ANC", "APURIMAC": "APU", "AREQUIPA": "ARE", "AYACUCHO": "AYA",
+    "CAJAMARCA": "CAJ", "CALLAO": "CAL", "CUSCO": "CUS", "HUANCAVELICA": "HUV", "HUANUCO": "HUC",
+    "ICA": "ICA", "JUNIN": "JUN", "LA LIBERTAD": "LAL", "LAMBAYEQUE": "LAM", "LIMA": "LIM",
+    "LORETO": "LOR", "MADRE DE DIOS": "MDD", "MOQUEGUA": "MOQ", "PASCO": "PAS", "PIURA": "PIU",
+    "PUNO": "PUN", "SAN MARTIN": "SAM", "TACNA": "TAC", "TUMBES": "TUM", "UCAYALI": "UCA",
+}
+CELDAS_MAPA = {
+    "TUMBES": (0, 0), "AMAZONAS": (0, 2), "LORETO": (0, 3),
+    "PIURA": (1, 0), "CAJAMARCA": (1, 1), "SAN MARTIN": (1, 2),
+    "LAMBAYEQUE": (2, 0), "LA LIBERTAD": (2, 1), "HUANUCO": (2, 2), "UCAYALI": (2, 3),
+    "ANCASH": (3, 1), "PASCO": (3, 2),
+    "CALLAO": (4, 0), "LIMA": (4, 1), "JUNIN": (4, 2), "CUSCO": (4, 3), "MADRE DE DIOS": (4, 4),
+    "ICA": (5, 1), "HUANCAVELICA": (5, 2), "APURIMAC": (5, 3), "PUNO": (5, 4),
+    "AYACUCHO": (6, 2), "AREQUIPA": (6, 3),
+    "MOQUEGUA": (7, 3), "TACNA": (7, 4),
+}
+
+# Coordenadas aproximadas (latitud, longitud) de la capital de cada
+# departamento. Con solo el nombre, Power BI ubica mal algunos departamentos
+# ("AMAZONAS" en Brasil, "LA LIBERTAD" en El Salvador).
+COORDENADAS_DEPARTAMENTOS = {
+    "AMAZONAS"     : (-6.2317, -77.8690),
+    "ANCASH"       : (-9.5278, -77.5278),
+    "APURIMAC"     : (-13.6339, -72.8814),
+    "AREQUIPA"     : (-16.4090, -71.5375),
+    "AYACUCHO"     : (-13.1588, -74.2239),
+    "CAJAMARCA"    : (-7.1638, -78.5003),
+    "CALLAO"       : (-12.0566, -77.1181),
+    "CUSCO"        : (-13.5320, -71.9675),
+    "HUANCAVELICA" : (-12.7861, -74.9760),
+    "HUANUCO"      : (-9.9306, -76.2422),
+    "ICA"          : (-14.0678, -75.7286),
+    "JUNIN"        : (-12.0651, -75.2049),
+    "LA LIBERTAD"  : (-8.1116, -79.0288),
+    "LAMBAYEQUE"   : (-6.7714, -79.8409),
+    "LIMA"         : (-12.0464, -77.0428),
+    "LORETO"       : (-3.7491, -73.2538),
+    "MADRE DE DIOS": (-12.5933, -69.1891),
+    "MOQUEGUA"     : (-17.1983, -70.9357),
+    "PASCO"        : (-10.6864, -76.2625),
+    "PIURA"        : (-5.1945, -80.6328),
+    "PUNO"         : (-15.8402, -70.0219),
+    "SAN MARTIN"   : (-6.0342, -76.9717),
+    "TACNA"        : (-18.0146, -70.2536),
+    "TUMBES"       : (-3.5669, -80.4515),
+    "UCAYALI"      : (-8.3791, -74.5539),
+}
