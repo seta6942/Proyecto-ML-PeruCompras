@@ -256,3 +256,35 @@ N_ARBOLES_ANOMALIAS     = 300
 
 # Mínimo de órdenes de un catálogo en un año para compararlas con su mediana
 MIN_ORDENES_REFERENCIA = 30
+
+# Fase 4: pronóstico de la demanda mensual por catálogo
+
+CSV_PRONOSTICO          = DIR_SALIDAS / "pronostico_demanda.csv"
+CSV_PRONOSTICO_TOTAL    = DIR_SALIDAS / "pronostico_total.csv"
+CSV_METRICAS_PRONOSTICO = DIR_SALIDAS / "metricas_pronostico.csv"
+PNG_PRONOSTICO          = DIR_SALIDAS / "pronostico_total.png"
+
+# Se pronostican los catálogos con historia suficiente para estimar la
+# estacionalidad anual (tres ciclos) y con compras en el último año. Los
+# demás se suman en un grupo para que el total pronosticado cuadre.
+MIN_MESES_HISTORIA = 36
+CATALOGO_OTROS     = "OTROS CATALOGOS"
+
+MESES_EVALUACION  = 12     # origen móvil: se reentrena y evalúa mes a mes
+HORIZONTE_FUTURO  = 6      # meses a pronosticar después del último dato
+REZAGOS           = [1, 2, 3, 12]
+VENTANAS_MEDIA    = [3, 6]
+
+# Hiperparámetros conservadores: cada catálogo aporta una fila por mes, así
+# que el modelo global entrena con pocas centenas de filas y árboles
+# profundos memorizarían la serie.
+HIPERPARAMETROS_PRONOSTICO = {
+    "objective"       : "reg:absoluteerror",
+    "n_estimators"    : 300,
+    "learning_rate"   : 0.05,
+    "max_depth"       : 3,
+    "min_child_weight": 5,
+    "subsample"       : 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method"     : "hist",
+}
