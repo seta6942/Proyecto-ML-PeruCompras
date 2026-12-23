@@ -233,3 +233,13 @@ NIVELES_CONCENTRACION = ["NO CONCENTRADO", "MODERADO", "ALTO"]
 
 # Número de proveedores principales para la razón de concentración CR4
 N_PROVEEDORES_CR = 4
+
+# Fase 2: dependencia entre entidades y proveedores
+
+CSV_DEPENDENCIA = DIR_SALIDAS / "dependencia_entidad_catalogo.csv"
+
+# Una entidad depende de un proveedor cuando le compra a él la mayor parte de
+# lo que compra en un catálogo. Con menos de 10 órdenes la participación es
+# poco estable (con 2 órdenes, cualquier proveedor tiene 50% o 100%).
+MIN_ORDENES_DEPENDENCIA = 10
+UMBRAL_DEPENDENCIA      = 0.80
