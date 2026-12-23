@@ -166,3 +166,39 @@ ROTULO_PERSONA_NATURAL     = "PERSONA NATURAL"
 
 # Pesos del dígito verificador del RUC (módulo 11) para los 10 primeros dígitos
 PESOS_DIGITO_RUC = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]
+
+# Enriquecimiento con el padrón RUC de SUNAT
+
+PARQUET_PADRON = DIR_PROCESADO / "padron_filtrado.parquet"
+
+# Se leen solo las columnas que se usan y en trozos de dos millones de filas:
+# el CSV del padrón ocupa 3.5 GB sin comprimir y no cabe entero en memoria.
+COLUMNAS_PADRON = {
+    "RUC"                                        : "RUC",
+    "Estado"                                     : "Estado_RUC",
+    "Condicion"                                  : "Condicion_RUC",
+    "Tipo"                                       : "Tipo_Contribuyente",
+    "Actividad_Economica_CIIU_revision4_Principal": "Actividad_Economica",
+    "NroTrab"                                    : "Trabajadores",
+    "Departamento"                               : "Departamento",
+    "Provincia"                                  : "Provincia",
+    "Distrito"                                   : "Distrito",
+}
+TAMANIO_TROZO_PADRON = 2_000_000
+
+# El padrón publicado solo incluye contribuyentes activos o con baja
+# provisional. Un RUC que no aparece probablemente tiene baja definitiva.
+SIN_PADRON = "NO FIGURA EN EL PADRON"
+VALOR_NO_DISPONIBLE = "NO DISPONIBLE"
+ESTADO_ACTIVO   = "ACTIVO"
+CONDICION_HABIDO = "HABIDO"
+
+# Rangos de trabajadores declarados a SUNAT. Es una aproximación al tamaño
+# de la empresa: la ley MYPE la define por ventas, que el padrón no publica.
+RANGOS_TRABAJADORES = {
+    "1 A 10"     : (0, 10),
+    "11 A 50"    : (11, 50),
+    "51 A 250"   : (51, 250),
+    "MAS DE 250" : (251, float("inf")),
+}
+TRABAJADORES_SIN_DATO = "SIN DATO"
