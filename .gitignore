@@ -1,0 +1,14 @@
+.venv/
+env/
+
+__pycache__/
+*.pyc
+
+.DS_Store
+Thumbs.db
+
+# Datos del portal (más de 500 MB): la Fase 0 los descarga. Se conservan las
+# carpetas vacías para que la estructura del proyecto se vea al clonarlo.
+Data/**
+!Data/**/
+!Data/**/.gitkeep

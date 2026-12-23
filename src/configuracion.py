@@ -1,0 +1,168 @@
+"""
+Configuración global del pipeline.
+
+Centraliza rutas, diccionarios de mapeo y parámetros de cada fase para que los
+módulos no repitan valores escritos a mano.
+"""
+
+from pathlib import Path
+
+# Rutas y parámetros generales
+
+# Las rutas se resuelven desde la raíz del repositorio, así el pipeline funciona
+# aunque se lance desde otro directorio.
+DIR_RAIZ      = Path(__file__).resolve().parent.parent
+DIR_DATOS     = DIR_RAIZ / "Data"
+DIR_SALIDAS   = DIR_RAIZ / "Outputs"
+DIR_PROCESADO = DIR_DATOS / "procesado"
+
+# Dataset con todas las columnas que agregan las fases del pipeline. Se guarda
+# en Parquet: con más de 500 mil órdenes, un CSV ocupa unas seis veces más y
+# pierde los tipos de cada columna.
+PARQUET_ENRIQUECIDO = DIR_PROCESADO / "ordenes_enriquecidas.parquet"
+
+SEMILLA = 42
+
+# Fase 0: descarga desde la Plataforma Nacional de Datos Abiertos
+
+CSV_REGISTRO_DESCARGAS = DIR_SALIDAS / "registro_descargas.csv"
+
+API_PORTAL = "https://www.datosabiertos.gob.pe/api/3/action"
+USER_AGENT = "pipeline-compras-publicas/1.0 (proyecto academico)"
+
+# Cada dataset se identifica por su UUID en el portal. El patrón reconoce los
+# cortes mensuales por el nombre del archivo y captura su periodo AAAAMM; los
+# demás recursos (diccionario de datos) se ignoran. El portal agrega "_0" al
+# nombre cuando un archivo se vuelve a subir, por eso el sufijo es opcional.
+DATASETS_PORTAL = {
+    "ordenes_compra": {
+        "id"     : "30932ab9-2ee8-44d6-98c3-64628397ebc9",
+        "carpeta": "ordenes_compra",
+        "patron" : r"ReportePCBienes(\d{6})(?:_\d+)?\.csv$",
+    },
+    # El padrón completo tiene más de 20 millones de contribuyentes y se
+    # publica cada mes. Para enriquecer a proveedores y entidades basta el
+    # corte más reciente: el estado y la condición del RUC se miden a esa fecha.
+    "padron_ruc": {
+        "id"        : "6fa1cc86-6e08-4414-8bb0-08091e43e894",
+        "carpeta"   : "padron_ruc",
+        "patron"    : r"PadronRUC_(\d{6})\.zip$",
+        "max_cortes": 1,
+    },
+}
+
+TIEMPO_ESPERA_API       = 120          # segundos por petición
+INTENTOS_DESCARGA       = 3
+PAUSA_ENTRE_DESCARGAS   = 1.0          # segundos, para no saturar el portal
+TAMANIO_BLOQUE_DESCARGA = 1024 * 1024  # 1 MiB
+
+# Fase 1: ETL multi-archivo
+
+DIR_ORDENES = DIR_DATOS / DATASETS_PORTAL["ordenes_compra"]["carpeta"]
+DIR_PADRON  = DIR_DATOS / DATASETS_PORTAL["padron_ruc"]["carpeta"]
+
+PARQUET_CONSOLIDADO  = DIR_PROCESADO / "ordenes_consolidadas.parquet"
+CSV_REGISTRO_LECTURA = DIR_SALIDAS / "registro_lectura.csv"
+CSV_CALIDAD_DATOS    = DIR_SALIDAS / "reporte_calidad_datos.csv"
+
+# Los archivos de 2022 a 2026 se publican en Latin-1 y alguno en UTF-8.
+# utf-8-sig va primero porque un archivo Latin-1 con tildes falla al decodificar
+# como UTF-8 y se reintenta; al revés, Latin-1 nunca falla y leería un archivo
+# UTF-8 con las tildes rotas ("Ã“" en lugar de "Ó").
+ENCODINGS = ["utf-8-sig", "cp1252", "latin-1"]
+SEPARADORES_POSIBLES = [";", ",", "|"]
+
+# Las cabeceras traen tildes ("ORDEN_ELECTRÓNICA") que según la codificación
+# llegan distintas. Antes de mapear se quitan las tildes, así cada variante
+# apunta al mismo nombre canónico. DOCUMENTO_ESTADO es el nombre que usa el
+# diccionario oficial; los archivos lo publican como DOCUMENTO_ESTADO_OCAM.
+MAPEO_COLUMNAS = {
+    "FECHA_PROCESO"               : "Fecha_Proceso",
+    "RUC_PROVEEDOR"               : "RUC_Proveedor",
+    "PROVEEDOR"                   : "Proveedor",
+    "RUC_ENTIDAD"                 : "RUC_Entidad",
+    "ENTIDAD"                     : "Entidad",
+    "TIPO_PROCEDIMIENTO"          : "Tipo_Procedimiento",
+    "ORDEN_ELECTRONICA"           : "Orden",
+    "ORDEN_ELECTRONICA_GENERADA"  : "URL_Orden",
+    "ESTADO_ORDEN_ELECTRONICA"    : "Estado_Orden",
+    "DOCUMENTO_ESTADO"            : "URL_Documento_Estado",
+    "DOCUMENTO_ESTADO_OCAM"       : "URL_Documento_Estado",
+    "FECHA_FORMALIZACION"         : "Fecha_Formalizacion",
+    "FECHA_ULTIMO_ESTADO"         : "Fecha_Ultimo_Estado",
+    "SUB_TOTAL"                   : "Sub_Total",
+    "IGV"                         : "IGV",
+    "TOTAL"                       : "Total",
+    "ORDEN_DIGITALIZADA"          : "URL_Orden_Digitalizada",
+    "DESCRIPCION_ESTADO"          : "Descripcion_Estado",
+    "DESCRIPCION_CESION_DERECHOS" : "Cesion_Derechos",
+    "ACUERDO_MARCO"               : "Acuerdo_Marco",
+}
+
+# Cada orden electrónica aparece una sola vez: el archivo de un mes trae las
+# órdenes formalizadas en ese mes, con el estado que tenían al generarse.
+LLAVE_ORDEN = "Orden"
+
+COLS_REQUERIDAS = [
+    "Orden", "Fecha_Proceso", "Fecha_Formalizacion", "RUC_Proveedor", "Proveedor",
+    "RUC_Entidad", "Entidad", "Tipo_Procedimiento", "Estado_Orden",
+    "Sub_Total", "IGV", "Total", "Acuerdo_Marco",
+]
+COLS_MONTOS = ["Sub_Total", "IGV", "Total"]
+COLS_FECHAS = ["Fecha_Proceso", "Fecha_Formalizacion", "Fecha_Ultimo_Estado"]
+COLS_TEXTO_NORMALIZADO = [
+    "Proveedor", "Entidad", "Tipo_Procedimiento", "Estado_Orden", "Acuerdo_Marco",
+]
+
+# Proporción de nulos a partir de la cual una columna se descarta
+UMBRAL_NULOS = 0.90
+
+# Columnas de texto con pocos valores distintos que se repiten en cientos de
+# miles de filas. Como categoría, pandas guarda cada texto una sola vez y un
+# código entero por fila. Los RUC quedan como texto porque son las llaves de
+# los cruces con el padrón y las dimensiones.
+COLS_CATEGORICAS = [
+    "Proveedor", "Entidad", "Tipo_Procedimiento", "Estado_Orden", "Descripcion_Estado",
+    "Periodo_Archivo", "Archivo", "Periodo", "Codigo_Acuerdo", "Catalogo", "Catalogo_Nombre",
+    "Tipo_Persona", "Proveedor_ID", "Proveedor_Rotulo",
+]
+COLS_CATEGORICAS_PADRON = [
+    "Estado_RUC", "Condicion_RUC", "Tipo_Contribuyente_Proveedor", "Actividad_Economica_Proveedor",
+    "Departamento_Proveedor", "Provincia_Proveedor", "Distrito_Proveedor", "Tipo_Entidad",
+    "Departamento_Entidad", "Provincia_Entidad", "Distrito_Entidad", "Rango_Trabajadores",
+    "Alerta_Proveedor",
+]
+
+# Diferencia máxima, en soles, entre Sub_Total + IGV y Total. Los montos se
+# publican con dos decimales y el redondeo puede dejar un céntimo de diferencia.
+TOLERANCIA_TOTAL = 0.05
+
+# El acuerdo marco se publica como "EXT-CE-2021-7 ÚTILES DE ESCRITORIO..." o
+# solo con el nombre. El código identifica la edición del acuerdo (cambia cada
+# vez que Perú Compras lo vuelve a convocar) y el nombre identifica el catálogo
+# de bienes, que se mantiene entre ediciones. Las series de tiempo y la
+# concentración se miden por catálogo para que una nueva edición no corte la
+# historia.
+PATRON_ACUERDO_MARCO = r"^(?P<codigo>[A-Z]{2,4}-CE-\d{4}-\d+)\s+(?P<catalogo>.+)$"
+SIN_CODIGO = "SIN CODIGO"
+
+# Los dos primeros dígitos del RUC indican el tipo de contribuyente: 10, 15 y
+# 17 corresponden a personas naturales y 20 a personas jurídicas.
+TIPO_PERSONA_POR_PREFIJO = {
+    "10": "PERSONA NATURAL",
+    "15": "PERSONA NATURAL",
+    "17": "PERSONA NATURAL",
+    "20": "PERSONA JURIDICA",
+}
+TIPO_PERSONA_OTRO = "OTRO"
+TIPO_PERSONA_JURIDICA = "PERSONA JURIDICA"
+
+# Los proveedores que no son persona jurídica aparecen en las salidas con un
+# seudónimo: su nombre es el de una persona y su RUC contiene su DNI. Los
+# datos abiertos los publican, pero el dashboard y las tablas del repositorio
+# no necesitan identificarlos para el análisis.
+PREFIJO_ID_PERSONA_NATURAL = "PN-"
+ROTULO_PERSONA_NATURAL     = "PERSONA NATURAL"
+
+# Pesos del dígito verificador del RUC (módulo 11) para los 10 primeros dígitos
+PESOS_DIGITO_RUC = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]
