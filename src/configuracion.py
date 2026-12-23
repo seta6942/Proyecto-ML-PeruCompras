@@ -243,3 +243,16 @@ CSV_DEPENDENCIA = DIR_SALIDAS / "dependencia_entidad_catalogo.csv"
 # poco estable (con 2 órdenes, cualquier proveedor tiene 50% o 100%).
 MIN_ORDENES_DEPENDENCIA = 10
 UMBRAL_DEPENDENCIA      = 0.80
+
+# Fase 3: órdenes atípicas
+
+CSV_RESUMEN_ANOMALIAS = DIR_SALIDAS / "resumen_anomalias.csv"
+PNG_ANOMALIAS         = DIR_SALIDAS / "anomalias_por_motivo.png"
+
+# Con más de 500 mil órdenes, un 1% deja unas 5 000 órdenes atípicas, una
+# cantidad que un equipo de control puede priorizar por puntaje.
+CONTAMINACION_ANOMALIAS = 0.01
+N_ARBOLES_ANOMALIAS     = 300
+
+# Mínimo de órdenes de un catálogo en un año para compararlas con su mediana
+MIN_ORDENES_REFERENCIA = 30
