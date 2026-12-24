@@ -1,0 +1,24 @@
+﻿Chequeo,Afectados,Unidad,Porcentaje_Filas,Tratamiento,Paso
+Celdas que empiezan con tabulación (columna Estado_Orden),10132,filas,0.019348,Se quitan tabulaciones y espacios sobrantes en todas las columnas de texto.,1
+Fechas de Fecha_Proceso en un formato distinto a AAAA-MM-DD hh:mm:ss,7880,filas,0.015048,Se convierten con el formato día/mes/año que corresponde.,2
+Fechas no reconocidas en Fecha_Proceso,0,filas,0.0,Quedan como fecha faltante.,3
+Fechas de Fecha_Formalizacion en un formato distinto a AAAA-MM-DD hh:mm:ss,7880,filas,0.015048,Se convierten con el formato día/mes/año que corresponde.,4
+Fechas no reconocidas en Fecha_Formalizacion,0,filas,0.0,Quedan como fecha faltante.,5
+Fechas de Fecha_Ultimo_Estado en un formato distinto a AAAA-MM-DD hh:mm:ss,7880,filas,0.015048,Se convierten con el formato día/mes/año que corresponde.,6
+Fechas no reconocidas en Fecha_Ultimo_Estado,0,filas,0.0,Quedan como fecha faltante.,7
+Órdenes publicadas en un mes posterior al de su formalización,0,filas,0.0,Se asignan al mes de su fecha de formalización.,8
+Fecha del último estado anterior a la formalización,0,filas,0.0,Los días hasta el último estado se dejan vacíos.,9
+Montos de Sub_Total con formato no estándar,0,filas,0.0,Se interpretan separadores de miles y coma decimal.,10
+Montos de Sub_Total sin número reconocible,0,filas,0.0,Quedan como monto faltante.,11
+Montos de IGV con formato no estándar,0,filas,0.0,Se interpretan separadores de miles y coma decimal.,12
+Montos de IGV sin número reconocible,0,filas,0.0,Quedan como monto faltante.,13
+Montos de Total con formato no estándar,0,filas,0.0,Se interpretan separadores de miles y coma decimal.,14
+Montos de Total sin número reconocible,0,filas,0.0,Quedan como monto faltante.,15
+Sub_Total + IGV difiere de Total en más de S/ 0.05,0,filas,0.0,"Se conserva Total, que es el monto que paga la entidad.",16
+Órdenes con total igual o menor a cero,0,filas,0.0,Se conservan; quedan excluidas de los modelos que usan logaritmos.,17
+RUC de entidad con más de un nombre,905,RUC,,Se usa el nombre de la orden más reciente.,18
+RUC de proveedor con más de un nombre,23,RUC,,Se usa el nombre de la orden más reciente.,19
+RUC_Proveedor con dígito verificador inválido,0,filas,0.0,Se conservan y se marcan; no se cruzan con el padrón.,20
+RUC_Entidad con dígito verificador inválido,0,filas,0.0,Se conservan y se marcan; no se cruzan con el padrón.,21
+Órdenes repetidas entre archivos,0,filas,0.0,Se conserva la del archivo con fecha de proceso más reciente.,22
+Proveedores que no son persona jurídica,865,RUC,,Nombre y RUC reemplazados por un seudónimo en las salidas publicables.,23

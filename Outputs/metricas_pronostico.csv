@@ -1,0 +1,9 @@
+﻿Modelo,Nivel,WAPE,MAE,Meses_Evaluados
+XGBoost global,Por catálogo,0.3923,3308551.71,12
+Mismo mes del año anterior,Por catálogo,0.4588,3869367.75,12
+Mes anterior,Por catálogo,0.4971,4192746.85,12
+Media de los últimos 3 meses,Por catálogo,0.584,4925674.26,12
+XGBoost global,Total mensual,0.2498,29494936.78,12
+Mismo mes del año anterior,Total mensual,0.3293,38884824.51,12
+Mes anterior,Total mensual,0.405,47819485.67,12
+Media de los últimos 3 meses,Total mensual,0.463,54669529.84,12
