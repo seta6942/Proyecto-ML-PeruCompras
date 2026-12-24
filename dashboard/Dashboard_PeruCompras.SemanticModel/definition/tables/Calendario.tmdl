@@ -1,0 +1,85 @@
+/// Fechas continuas desde el primer año de órdenes hasta el último mes pronosticado. Une las órdenes y los pronósticos en un mismo eje.
+table Calendario
+	lineageTag: 4561b16e-ef31-56d4-bf03-11809adb64ed
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: b3ea138d-2185-5855-8d73-283e4d00b36d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: e4aae10b-4249-5ff8-bc6a-c13acbf70213
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Num
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f22da808-d7db-5010-9ded-c791d88a1fc6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes_Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 08b459d6-c8fe-58d4-88f0-3d98affbf11f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: Mes_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primer día del mes: eje continuo para las series mensuales.
+	column Mes_Inicio
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 8c5998fd-544a-5cf6-ada3-4d8fd7c8e479
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes_Inicio]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio_Mes
+		dataType: string
+		lineageTag: 2b717bff-6cf8-5f78-b254-12d337400290
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anio_Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR FechaMinima = DATE ( YEAR ( MIN ( Ordenes[Fecha] ) ), 1, 1 )
+				VAR FechaMaxima = EOMONTH ( MAX ( Pronostico_Total[Fecha] ), 0 )
+				RETURN
+				    ADDCOLUMNS (
+				        SELECTCOLUMNS ( CALENDAR ( FechaMinima, FechaMaxima ), "Fecha", [Date] ),
+				        "Anio", YEAR ( [Fecha] ),
+				        "Mes_Num", MONTH ( [Fecha] ),
+				        "Mes", FORMAT ( [Fecha], "mmm" ),
+				        "Mes_Inicio", DATE ( YEAR ( [Fecha] ), MONTH ( [Fecha] ), 1 ),
+				        "Anio_Mes", FORMAT ( [Fecha], "yyyy-mm" )
+				    )

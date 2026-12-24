@@ -1,0 +1,42 @@
+relationship 08814839-4080-5d62-a589-65bff114d928
+	fromColumn: Ordenes.RUC_Entidad
+	toColumn: Dim_Entidad.RUC_Entidad
+
+relationship 13502309-fd66-54de-b5e8-f60d954c26a4
+	fromColumn: Ordenes.Proveedor_ID
+	toColumn: Dim_Proveedor.Proveedor_ID
+
+relationship b97edf0f-2942-52ff-8bd5-eef1701f9a53
+	fromColumn: Ordenes.Catalogo
+	toColumn: Dim_Catalogo.Catalogo
+
+relationship 9099f474-1d5b-5c98-9524-a76acfb20227
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Ordenes.Fecha
+	toColumn: Calendario.Fecha
+
+relationship c72cf7a9-ecd8-5e78-9687-985a0ca68237
+	fromColumn: Dim_Entidad.Region
+	toColumn: Dim_Region.Region
+
+relationship 00d8e807-d708-5c60-a4bc-ee1c87049aa2
+	fromColumn: Dependencia.RUC_Entidad
+	toColumn: Dim_Entidad.RUC_Entidad
+
+relationship 16b0ad99-0202-5043-8603-8c81564a76ce
+	fromColumn: Dependencia.Catalogo
+	toColumn: Dim_Catalogo.Catalogo
+
+relationship 4981b794-2df3-5786-b003-74a1af5906ef
+	fromColumn: Pronostico.Catalogo
+	toColumn: Dim_Catalogo.Catalogo
+
+relationship ed375860-1645-5496-abf1-0910b8d0511e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pronostico.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 7e4334da-a240-58bf-aeb4-076f773133d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pronostico_Total.Fecha
+	toColumn: Calendario.Fecha

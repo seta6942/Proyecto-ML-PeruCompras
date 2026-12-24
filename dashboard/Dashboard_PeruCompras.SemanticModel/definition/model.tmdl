@@ -1,0 +1,26 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["RutaSalidas", "Ordenes", "Dim_Entidad", "Dim_Proveedor", "Dim_Catalogo", "Dim_Region", "Dependencia", "Pronostico", "Pronostico_Total", "Metricas_Pronostico", "Calidad_Datos", "_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Medidas
+ref table Ordenes
+ref table Dim_Entidad
+ref table Dim_Proveedor
+ref table Dim_Catalogo
+ref table Dim_Region
+ref table Dependencia
+ref table Pronostico
+ref table Pronostico_Total
+ref table Metricas_Pronostico
+ref table Calidad_Datos
+ref table Calendario

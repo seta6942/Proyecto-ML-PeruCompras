@@ -1,0 +1,236 @@
+/// Tabla de hechos: una fila por orden de compra de Catálogos Electrónicos, con los resultados de las fases 2 y 3.
+table Ordenes
+	lineageTag: ca7ac2bc-d0ba-5e01-a3db-f154e59fcd14
+
+	column Orden
+		dataType: string
+		lineageTag: 149fd5a7-ef29-5ce2-b7ce-884a94dff317
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Orden_Compra
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 73a7da4b-e2af-5a16-a3dd-a1260cabc924
+		summarizeBy: none
+		sourceColumn: ID_Orden_Compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo_Acuerdo
+		dataType: string
+		lineageTag: 47b372db-9b46-5cb2-81d6-34455ac36f15
+		summarizeBy: none
+		sourceColumn: Codigo_Acuerdo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Procedimiento
+		dataType: string
+		lineageTag: cc78869a-c9cd-5232-97d2-1c12e2e63f04
+		summarizeBy: none
+		sourceColumn: Tipo_Procedimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Orden
+		dataType: string
+		lineageTag: af9858c8-7ba4-5dee-b1ed-b6a1e3b07e84
+		summarizeBy: none
+		sourceColumn: Estado_Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 2fbd842e-58bd-577f-baab-d9e01d60df62
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RUC_Entidad
+		dataType: string
+		isHidden
+		lineageTag: da983c59-ef66-53f6-8ca5-ae44689cf303
+		summarizeBy: none
+		sourceColumn: RUC_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_ID
+		dataType: string
+		isHidden
+		lineageTag: ada7ca5b-a458-5bac-8ee0-8bac05409565
+		summarizeBy: none
+		sourceColumn: Proveedor_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalogo
+		dataType: string
+		isHidden
+		lineageTag: 512d5100-a139-5fa3-9e2f-3afad2ede4bc
+		summarizeBy: none
+		sourceColumn: Catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_Proveedor
+		dataType: string
+		lineageTag: 25bf5b2e-4775-5e00-9fdd-834183ea4c04
+		summarizeBy: none
+		sourceColumn: Region_Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c96365d5-f3e2-5255-8d76-9e69250e4609
+		summarizeBy: none
+		sourceColumn: Sub_Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column IGV
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1dc12221-3c7f-5111-af7d-337439df6a23
+		summarizeBy: none
+		sourceColumn: IGV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cdb3635e-47db-5172-aaaf-47b7438409aa
+		summarizeBy: none
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column Compra_Local
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 764fcd12-2854-5659-a533-6e0d8f6738f0
+		summarizeBy: none
+		sourceColumn: Compra_Local
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias_Hasta_Ultimo_Estado
+		dataType: int64
+		formatString: #,0
+		lineageTag: 34b9038a-bd32-5e70-a0f7-824a712ac326
+		summarizeBy: none
+		sourceColumn: Dias_Hasta_Ultimo_Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacion_Proveedor_Entidad
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a4744f48-64ec-5659-ba52-6edb930b57b7
+		summarizeBy: none
+		sourceColumn: Participacion_Proveedor_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Par_Evaluable
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: df5886fc-2ed4-5a62-a82e-071f079b42f3
+		summarizeBy: none
+		sourceColumn: Par_Evaluable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_Dominante
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fa6215f-5abb-5782-9966-6f9dd393a42f
+		summarizeBy: none
+		sourceColumn: Proveedor_Dominante
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordenes_Mismo_Dia
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c5d44f0-ae20-5946-8ece-efdcb2701ec0
+		summarizeBy: none
+		sourceColumn: Ordenes_Mismo_Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desviacion_Mediana_Catalogo
+		dataType: double
+		formatString: 0.0000
+		lineageTag: ff1421a0-c55e-5330-893e-7486323e3c07
+		summarizeBy: none
+		sourceColumn: Desviacion_Mediana_Catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Es_Anomalia
+		dataType: int64
+		formatString: 0
+		lineageTag: 0970ff5a-b402-5c71-86bc-745f6676a05f
+		summarizeBy: none
+		sourceColumn: Es_Anomalia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Puntaje_Anomalia
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 2185d40b-73f3-5d56-bd48-23dc504430df
+		summarizeBy: none
+		sourceColumn: Puntaje_Anomalia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivo_Anomalia
+		dataType: string
+		lineageTag: 74c7640a-746b-5ab2-8dc4-b986de7c2a06
+		summarizeBy: none
+		sourceColumn: Motivo_Anomalia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tipo de procedimiento con mayúsculas normales.
+	column Modalidad = IF ( Ordenes[Tipo_Procedimiento] = "GRAN COMPRA", "Gran Compra", "Compra ordinaria" )
+		dataType: string
+		lineageTag: 644bef7e-4a08-5c26-bc5a-39f781136493
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Motivo de la orden atípica, para leer en el dashboard.
+	column Motivo = SWITCH ( Ordenes[Motivo_Anomalia], "MUCHAS ORDENES EL MISMO DIA", "Muchas órdenes el mismo día", "MONTO MUY ALTO", "Monto muy alto", "MONTO ALTO PARA SU CATALOGO", "Monto alto para su catálogo", "PROVEEDOR DOMINANTE EN LA ENTIDAD", "Proveedor dominante en la entidad", "MONTO DIARIO ALTO CON UN PROVEEDOR", "Monto diario alto con un proveedor", "MONTO DIARIO BAJO CON UN PROVEEDOR", "Monto diario bajo con un proveedor", "MONTO MUY BAJO", "Monto muy bajo", "MONTO BAJO PARA SU CATALOGO", "Monto bajo para su catálogo", Ordenes[Motivo_Anomalia] )
+		dataType: string
+		lineageTag: ea0000e6-3cc9-543f-9404-fd0cf084247b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ordenes = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaSalidas & "\Ordenes.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", type text}, {"ID_Orden_Compra", Int64.Type}, {"Codigo_Acuerdo", type text}, {"Tipo_Procedimiento", type text}, {"Estado_Orden", type text}, {"Fecha", type date}, {"RUC_Entidad", type text}, {"Proveedor_ID", type text}, {"Catalogo", type text}, {"Region_Proveedor", type text}, {"Sub_Total", type number}, {"IGV", type number}, {"Total", type number}, {"Compra_Local", type number}, {"Dias_Hasta_Ultimo_Estado", Int64.Type}, {"Participacion_Proveedor_Entidad", type number}, {"Par_Evaluable", Int64.Type}, {"Proveedor_Dominante", Int64.Type}, {"Ordenes_Mismo_Dia", Int64.Type}, {"Desviacion_Mediana_Catalogo", type number}, {"Es_Anomalia", Int64.Type}, {"Puntaje_Anomalia", type number}, {"Motivo_Anomalia", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

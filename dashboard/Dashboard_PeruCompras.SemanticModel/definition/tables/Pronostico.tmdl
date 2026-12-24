@@ -1,0 +1,114 @@
+/// Monto mensual por serie de catálogo: historia, evaluación a un mes y pronóstico de seis meses (Fase 4).
+table Pronostico
+	lineageTag: 524431a6-aac2-5d0b-8fe5-3d8ad49d4ae1
+
+	column Catalogo
+		dataType: string
+		isHidden
+		lineageTag: c58793b7-8a59-5bed-8ff3-0c3d964f7bea
+		summarizeBy: none
+		sourceColumn: Catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalogo_Nombre
+		dataType: string
+		lineageTag: eb1a3b9e-3c84-5667-88f2-88c16acd3f41
+		summarizeBy: none
+		sourceColumn: Catalogo_Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: string
+		lineageTag: 87b48bce-e533-5db1-887b-df184107ddbc
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 6f17414b-79ee-5f03-b657-d72e1266925e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tipo
+		dataType: string
+		lineageTag: 9c0155c9-afdb-5a64-b76c-af3090dcc164
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horizonte
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fc5c186-aca8-595e-96ef-c9e92510abc4
+		summarizeBy: none
+		sourceColumn: Horizonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto_Real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5352929c-8564-5331-97bb-e783dffe1f5c
+		summarizeBy: none
+		sourceColumn: Monto_Real
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Modelo
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a0f76516-d2d3-5b5c-9f36-3b6141ec00e1
+		summarizeBy: none
+		sourceColumn: Pronostico_Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Inferior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2ddf1368-0e95-5d7a-8528-f0fd42120382
+		summarizeBy: none
+		sourceColumn: Pronostico_Inferior
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Superior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cff35311-6ce1-5682-8932-ebfdb10c3f08
+		summarizeBy: none
+		sourceColumn: Pronostico_Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Estacional
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2de1889a-d83c-5d23-a475-c84fa791b079
+		summarizeBy: none
+		sourceColumn: Pronostico_Estacional
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pronostico = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Pronostico.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Catalogo", type text}, {"Catalogo_Nombre", type text}, {"Periodo", type text}, {"Fecha", type date}, {"Tipo", type text}, {"Horizonte", Int64.Type}, {"Monto_Real", type number}, {"Pronostico_Modelo", type number}, {"Pronostico_Inferior", type number}, {"Pronostico_Superior", type number}, {"Pronostico_Estacional", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

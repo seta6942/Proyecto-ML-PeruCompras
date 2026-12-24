@@ -1,0 +1,58 @@
+/// Error de cada modelo en la evaluación con origen móvil de los últimos 12 meses.
+table Metricas_Pronostico
+	lineageTag: 7a2fdd44-e2bd-53f0-a7d0-8f8209acbaf3
+
+	column Modelo
+		dataType: string
+		lineageTag: 4805fbc2-96db-53ec-8a48-7118de0fb58f
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nivel
+		dataType: string
+		lineageTag: b82db529-2a80-5f22-853c-f8ff363c345a
+		summarizeBy: none
+		sourceColumn: Nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAPE
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dc559468-6800-539f-934d-2ff8d2aacfd6
+		summarizeBy: none
+		sourceColumn: WAPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 161fe78e-b932-5694-bb18-96fe10275113
+		summarizeBy: none
+		sourceColumn: MAE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meses_Evaluados
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0661ff07-b3e0-5a8e-b1f2-488c9b41ee07
+		summarizeBy: none
+		sourceColumn: Meses_Evaluados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metricas_Pronostico = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Metricas_Pronostico.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Modelo", type text}, {"Nivel", type text}, {"WAPE", type number}, {"MAE", type number}, {"Meses_Evaluados", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

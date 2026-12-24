@@ -1,0 +1,105 @@
+/// Entidades compradoras con su tipo y ubicación según el padrón RUC.
+table Dim_Entidad
+	lineageTag: 24ac06aa-9b7d-560e-bfba-5a4b00c9858f
+
+	column RUC_Entidad
+		dataType: string
+		lineageTag: 204fd343-ae47-5556-ab07-3cfad18ea35d
+		summarizeBy: none
+		sourceColumn: RUC_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entidad
+		dataType: string
+		lineageTag: 192e7c72-4340-5a0c-a948-33b71bc8fb28
+		summarizeBy: none
+		sourceColumn: Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Entidad
+		dataType: string
+		lineageTag: 9892b308-c235-55cf-a31f-066a6196fa3d
+		summarizeBy: none
+		sourceColumn: Tipo_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 9cf807a2-52b5-5924-a537-7eec3d392b8a
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Provincia_Entidad
+		dataType: string
+		lineageTag: 51dd6702-2edc-54bd-81f5-b99b7aed1f9d
+		summarizeBy: none
+		sourceColumn: Provincia_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito_Entidad
+		dataType: string
+		lineageTag: 4d3802c4-d7c4-531b-87f0-f53cd6562579
+		summarizeBy: none
+		sourceColumn: Distrito_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ambito
+		dataType: string
+		lineageTag: 8bcff48c-8b3e-511c-9f0f-3e5f386059be
+		summarizeBy: none
+		sourceColumn: Ambito
+
+		annotation SummarizationSetBy = Automatic
+
+	column Macrorregion
+		dataType: string
+		lineageTag: 98a91c06-c4d1-547f-b35f-caed1da57e76
+		summarizeBy: none
+		sourceColumn: Macrorregion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordenes
+		dataType: int64
+		formatString: #,0
+		lineageTag: dc30db99-7cac-57c0-b5c4-8e73f992d3b8
+		summarizeBy: none
+		sourceColumn: Ordenes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a033060f-b321-5ee7-974e-dc36855af28b
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tipo de entidad, para leer en el dashboard.
+	column Tipo = SWITCH ( Dim_Entidad[Tipo_Entidad], "GOBIERNO REGIONAL LOCAL", "Gobierno regional o local", "INSTITUCIONES PUBLICAS", "Instituciones públicas", "GOBIERNO CENTRAL", "Gobierno central", "UNIVERSIDADES CENTROS EDUCATIVOS Y CULTURALES", "Universidades y centros educativos", "SOCIEDAD ANONIMA", "Sociedad anónima", "EMPRESA ESTATAL DE DERECHO PRIVADO", "Empresa estatal de derecho privado", "EMPRESA DE DERECHO PUBLICO", "Empresa de derecho público", "SOCIEDAD ANONIMA CERRADA", "Sociedad anónima cerrada", "SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA", "Sociedad de responsabilidad limitada", "EMPRESA DE ECONOMIA MIXTA", "Empresa de economía mixta", "SOCIEDAD ANONIMA ABIERTA", "Sociedad anónima abierta", IF ( Dim_Entidad[Tipo_Entidad] = "", "No determinado", Dim_Entidad[Tipo_Entidad] ) )
+		dataType: string
+		lineageTag: 5ba8b60d-9c42-547f-81e1-3c09d5b88056
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Entidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Dim_Entidad.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"RUC_Entidad", type text}, {"Entidad", type text}, {"Tipo_Entidad", type text}, {"Region", type text}, {"Provincia_Entidad", type text}, {"Distrito_Entidad", type text}, {"Ambito", type text}, {"Macrorregion", type text}, {"Ordenes", Int64.Type}, {"Monto", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

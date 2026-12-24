@@ -1,0 +1,148 @@
+/// Un par entidad-catálogo por fila, con la participación de su proveedor principal (Fase 2).
+table Dependencia
+	lineageTag: cc4ade3c-7b24-5963-ac58-516c6079d497
+
+	column RUC_Entidad
+		dataType: string
+		isHidden
+		lineageTag: fbf33732-11b8-50db-8906-632c97079bb7
+		summarizeBy: none
+		sourceColumn: RUC_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entidad
+		dataType: string
+		lineageTag: add7cc5d-47db-53cc-b69c-ad14e468da58
+		summarizeBy: none
+		sourceColumn: Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalogo
+		dataType: string
+		isHidden
+		lineageTag: e982318b-a172-57ef-b8aa-02b38a864887
+		summarizeBy: none
+		sourceColumn: Catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordenes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 445fe28c-f147-5644-8d7b-ab39e47160b6
+		summarizeBy: none
+		sourceColumn: Ordenes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5bd61f35-be52-50d6-8da0-58182e04bf75
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedores
+		dataType: int64
+		formatString: #,0
+		lineageTag: f89d8d98-29d0-5d41-b6e8-dd0cc9a5ed68
+		summarizeBy: none
+		sourceColumn: Proveedores
+
+		annotation SummarizationSetBy = Automatic
+
+	column HHI_Entidad
+		dataType: double
+		formatString: 0.0000
+		lineageTag: cca45822-42cf-5e1b-9e83-9c04ec5e20fd
+		summarizeBy: none
+		sourceColumn: HHI_Entidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_ID_Principal
+		dataType: string
+		lineageTag: 20d7988e-d3bd-530c-8fc6-ebdefece182a
+		summarizeBy: none
+		sourceColumn: Proveedor_ID_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_Principal
+		dataType: string
+		lineageTag: 6045bbd2-d62a-5165-99ee-1ee63148772a
+		summarizeBy: none
+		sourceColumn: Proveedor_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacion_Principal
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bf5207d6-4e91-5ea9-a3d8-568cff3766af
+		summarizeBy: none
+		sourceColumn: Participacion_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordenes_Principal
+		dataType: int64
+		formatString: #,0
+		lineageTag: 092387a5-b892-5c34-956f-6018018d32da
+		summarizeBy: none
+		sourceColumn: Ordenes_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evaluable
+		dataType: int64
+		formatString: 0
+		lineageTag: 664202fe-ee84-5df5-ab6f-975b797414d7
+		summarizeBy: none
+		sourceColumn: Evaluable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependencia_Alta
+		dataType: int64
+		formatString: 0
+		lineageTag: 37558adc-414b-56ad-adb6-85af99e1fc42
+		summarizeBy: none
+		sourceColumn: Dependencia_Alta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rango_Participacion
+		dataType: string
+		lineageTag: c2a7a327-e05b-551c-b6d8-9b65dda6498b
+		summarizeBy: none
+		sourceColumn: Rango_Participacion
+		sortByColumn: Orden_Rango
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden_Rango
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 26a976c0-a217-52a4-9788-756afaa31819
+		summarizeBy: none
+		sourceColumn: Orden_Rango
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dependencia = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Dependencia.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"RUC_Entidad", type text}, {"Entidad", type text}, {"Catalogo", type text}, {"Ordenes", Int64.Type}, {"Monto", type number}, {"Proveedores", Int64.Type}, {"HHI_Entidad", type number}, {"Proveedor_ID_Principal", type text}, {"Proveedor_Principal", type text}, {"Participacion_Principal", type number}, {"Ordenes_Principal", Int64.Type}, {"Evaluable", Int64.Type}, {"Dependencia_Alta", Int64.Type}, {"Rango_Participacion", type text}, {"Orden_Rango", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

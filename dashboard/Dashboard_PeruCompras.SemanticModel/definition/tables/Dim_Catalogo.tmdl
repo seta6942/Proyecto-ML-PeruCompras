@@ -1,0 +1,241 @@
+/// Catálogos Electrónicos con su resumen de todo el periodo y la serie de pronóstico a la que pertenecen.
+table Dim_Catalogo
+	lineageTag: 38d38de4-f620-5980-a32f-2d71e8ae6208
+
+	column Catalogo
+		dataType: string
+		lineageTag: 2e55bb08-a5b6-56de-a2a2-63f36b32cb0c
+		summarizeBy: none
+		sourceColumn: Catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalogo_Corto
+		dataType: string
+		lineageTag: 1632ee83-1488-582c-9de7-519b7aad4bf9
+		summarizeBy: none
+		sourceColumn: Catalogo_Corto
+		sortByColumn: Orden_Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catalogo_Nombre
+		dataType: string
+		lineageTag: 841b0435-63ed-5f0b-9186-a58003761f30
+		summarizeBy: none
+		sourceColumn: Catalogo_Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordenes
+		dataType: int64
+		formatString: #,0
+		lineageTag: d177d0dc-8344-5a2c-b4ee-02361ac8987f
+		summarizeBy: none
+		sourceColumn: Ordenes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4541b3c-153c-50bc-a76d-6ff397285982
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ticket_Mediano
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 621f7a64-b540-5c52-abd1-61a74a9471e3
+		summarizeBy: none
+		sourceColumn: Ticket_Mediano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entidades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 963a39b7-46f0-50bf-8a11-37116f6872d3
+		summarizeBy: none
+		sourceColumn: Entidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meses_Con_Compras
+		dataType: int64
+		formatString: #,0
+		lineageTag: 59a5c145-1ae7-515c-a050-af25519f0a55
+		summarizeBy: none
+		sourceColumn: Meses_Con_Compras
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primera_Compra
+		dataType: string
+		lineageTag: 2dbd45e6-afc4-578b-97e6-85d8a61ff486
+		summarizeBy: none
+		sourceColumn: Primera_Compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ultima_Compra
+		dataType: string
+		lineageTag: 8b21577a-a925-5a19-922b-ef659f7e179a
+		summarizeBy: none
+		sourceColumn: Ultima_Compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porcentaje_Compra_Local
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c2aa7a6f-73c9-5375-a6c7-b87fd1fb2f74
+		summarizeBy: none
+		sourceColumn: Porcentaje_Compra_Local
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacion_Monto
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9493bfd7-e7ef-5d67-88d6-043dc17cb256
+		summarizeBy: none
+		sourceColumn: Participacion_Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column HHI_Regional
+		dataType: double
+		formatString: 0.0000
+		lineageTag: b6e915c1-81b1-565e-8639-0264cc44066f
+		summarizeBy: none
+		sourceColumn: HHI_Regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nivel_Concentracion_Regional
+		dataType: string
+		lineageTag: 95d050cc-12c1-53ab-a214-d4b39c489768
+		summarizeBy: none
+		sourceColumn: Nivel_Concentracion_Regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedores
+		dataType: int64
+		formatString: #,0
+		lineageTag: ce11e67c-0866-53ac-91d6-71079bb9bbcd
+		summarizeBy: none
+		sourceColumn: Proveedores
+
+		annotation SummarizationSetBy = Automatic
+
+	column HHI
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 72658c7a-bff3-5ca4-8f7f-265cfacf96db
+		summarizeBy: none
+		sourceColumn: HHI
+
+		annotation SummarizationSetBy = Automatic
+
+	column CR4
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a44c664f-2043-5f08-a1ae-8c1bd99172ba
+		summarizeBy: none
+		sourceColumn: CR4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacion_Lider
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 231f144f-9398-5ff9-a1d4-653610f30a1c
+		summarizeBy: none
+		sourceColumn: Participacion_Lider
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_ID_Lider
+		dataType: string
+		lineageTag: ee6bda39-78ba-514c-a332-8358bb950e71
+		summarizeBy: none
+		sourceColumn: Proveedor_ID_Lider
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_Lider
+		dataType: string
+		lineageTag: cd250697-94b8-5a64-80f2-a597ac1999fe
+		summarizeBy: none
+		sourceColumn: Proveedor_Lider
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nivel_Concentracion
+		dataType: string
+		lineageTag: 4159c49c-c8e9-58a3-8dee-941c4f8ca314
+		summarizeBy: none
+		sourceColumn: Nivel_Concentracion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serie_Pronostico
+		dataType: string
+		lineageTag: dd9e92cc-b965-5c08-b9c9-c06106f96528
+		summarizeBy: none
+		sourceColumn: Serie_Pronostico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden_Monto
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 353fffa2-7a93-54e4-b989-4afb97ce229d
+		summarizeBy: none
+		sourceColumn: Orden_Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serie_Pronostico_Corto
+		dataType: string
+		lineageTag: 87759578-5082-5c97-922e-66d13634647f
+		summarizeBy: none
+		sourceColumn: Serie_Pronostico_Corto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Catálogo con el 1% del monto o más; los demás se juntan en un solo grupo.
+	column Grupo_Resumen = IF ( Dim_Catalogo[Participacion_Monto] >= 0.01, Dim_Catalogo[Catalogo_Corto], "Otros " & COUNTROWS ( FILTER ( ALL ( Dim_Catalogo[Catalogo], Dim_Catalogo[Participacion_Monto] ), Dim_Catalogo[Participacion_Monto] < 0.01 && Dim_Catalogo[Catalogo] <> "OTROS CATALOGOS" ) ) & " catálogos" )
+		dataType: string
+		lineageTag: fe485d1c-16b6-50ab-97be-f8ad34334411
+		summarizeBy: none
+		sortByColumn: Orden_Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Orden de Grupo_Resumen: por monto, con el grupo de los demás al final.
+	column Orden_Grupo = IF ( Dim_Catalogo[Participacion_Monto] >= 0.01, Dim_Catalogo[Orden_Monto], 99 )
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 28dfd31e-00b2-5b62-8461-02aae8dcbdfd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Catalogo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Dim_Catalogo.csv"), [Delimiter = ",", Columns = 24, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Catalogo", type text}, {"Catalogo_Corto", type text}, {"Catalogo_Nombre", type text}, {"Ordenes", Int64.Type}, {"Monto", type number}, {"Ticket_Mediano", type number}, {"Entidades", Int64.Type}, {"Meses_Con_Compras", Int64.Type}, {"Primera_Compra", type text}, {"Ultima_Compra", type text}, {"Porcentaje_Compra_Local", type number}, {"Participacion_Monto", type number}, {"HHI_Regional", type number}, {"Nivel_Concentracion_Regional", type text}, {"Proveedores", Int64.Type}, {"HHI", type number}, {"CR4", type number}, {"Participacion_Lider", type number}, {"Proveedor_ID_Lider", type text}, {"Proveedor_Lider", type text}, {"Nivel_Concentracion", type text}, {"Serie_Pronostico", type text}, {"Orden_Monto", Int64.Type}, {"Serie_Pronostico_Corto", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

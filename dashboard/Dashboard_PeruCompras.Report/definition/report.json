@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU12",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "TemaPeruCompras.json",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU12",
+          "path": "BaseThemes/CY26SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "fondo_65b2af62.png",
+          "path": "fondo_65b2af62.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_a652096a.png",
+          "path": "fondo_a652096a.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_54d78765.png",
+          "path": "fondo_54d78765.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_f69a09f7.png",
+          "path": "fondo_f69a09f7.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_29033976.png",
+          "path": "fondo_29033976.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_f719cabe.png",
+          "path": "fondo_f719cabe.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo_da2d1be6.png",
+          "path": "fondo_da2d1be6.png",
+          "type": "Image"
+        },
+        {
+          "name": "TemaPeruCompras.json",
+          "path": "TemaPeruCompras.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

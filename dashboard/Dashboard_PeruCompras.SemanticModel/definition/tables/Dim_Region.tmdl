@@ -1,0 +1,90 @@
+/// Departamentos con su macrorregión y su celda en el mapa de cuadrícula.
+table Dim_Region
+	lineageTag: a287a096-4b12-5013-92a9-f81fc0b963de
+
+	column Region
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: febc6d5d-30bb-5265-bd92-43bea22840a2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo
+		dataType: string
+		lineageTag: 1b75f36c-b5dc-5450-a142-2627dc5545be
+		summarizeBy: none
+		sourceColumn: Codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Macrorregion
+		dataType: string
+		lineageTag: 3a98544b-8c64-5019-adb8-9f79c681c381
+		summarizeBy: none
+		sourceColumn: Macrorregion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitud
+		dataType: double
+		formatString: 0.0000
+		isHidden
+		dataCategory: Latitude
+		lineageTag: 8a5b495a-d862-5ee5-afd3-021c7867a262
+		summarizeBy: none
+		sourceColumn: Latitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitud
+		dataType: double
+		formatString: 0.0000
+		isHidden
+		dataCategory: Longitude
+		lineageTag: 919e4bc0-b97e-584c-9514-296e2147c074
+		summarizeBy: none
+		sourceColumn: Longitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fila_Mapa
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 687b85bf-7072-5541-a16b-cf9c2ca98d8f
+		summarizeBy: none
+		sourceColumn: Fila_Mapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna_Mapa
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: c241dcdc-94b6-53c7-9fbc-82de8d566184
+		summarizeBy: none
+		sourceColumn: Columna_Mapa
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del departamento con tildes.
+	column Departamento = SWITCH ( Dim_Region[Region], "AMAZONAS", "Amazonas", "ANCASH", "Áncash", "APURIMAC", "Apurímac", "AREQUIPA", "Arequipa", "AYACUCHO", "Ayacucho", "CAJAMARCA", "Cajamarca", "CALLAO", "Callao", "CUSCO", "Cusco", "HUANCAVELICA", "Huancavelica", "HUANUCO", "Huánuco", "ICA", "Ica", "JUNIN", "Junín", "LA LIBERTAD", "La Libertad", "LAMBAYEQUE", "Lambayeque", "LIMA", "Lima", "LORETO", "Loreto", "MADRE DE DIOS", "Madre de Dios", "MOQUEGUA", "Moquegua", "NO DETERMINADO", "No determinado", "PASCO", "Pasco", "PIURA", "Piura", "PUNO", "Puno", "SAN MARTIN", "San Martín", "TACNA", "Tacna", "TUMBES", "Tumbes", "UCAYALI", "Ucayali", Dim_Region[Region] )
+		dataType: string
+		lineageTag: d9c72cd8-b37a-5019-831a-33fec3a24d15
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Dim_Region.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Region", type text}, {"Codigo", type text}, {"Macrorregion", type text}, {"Latitud", type number}, {"Longitud", type number}, {"Fila_Mapa", type number}, {"Columna_Mapa", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_PeruCompras"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d3b6f0e-2c41-5a8e-9f17-4b6c2e8d1a35"
+  }
+}

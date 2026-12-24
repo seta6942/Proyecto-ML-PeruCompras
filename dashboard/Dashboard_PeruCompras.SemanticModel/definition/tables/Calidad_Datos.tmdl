@@ -1,0 +1,76 @@
+/// Chequeos de calidad del ETL: registros afectados y tratamiento aplicado.
+table Calidad_Datos
+	lineageTag: 3f754c3a-3aa2-5c8f-b4ca-46d86fa36565
+
+	column Chequeo
+		dataType: string
+		lineageTag: b18f9898-a89c-5529-96e5-71b6240a2596
+		summarizeBy: none
+		sourceColumn: Chequeo
+		sortByColumn: Paso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Afectados
+		dataType: int64
+		formatString: #,0
+		lineageTag: bd565299-9934-543e-8c4f-6051fe40cbe3
+		summarizeBy: none
+		sourceColumn: Afectados
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidad
+		dataType: string
+		lineageTag: f2ca00f7-5ef9-5e06-bb09-3ce6f9fedcd2
+		summarizeBy: none
+		sourceColumn: Unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porcentaje_Filas
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5b1a7f25-19e7-5567-a0d2-e6112a20958f
+		summarizeBy: none
+		sourceColumn: Porcentaje_Filas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tratamiento
+		dataType: string
+		lineageTag: 64ebc4ae-cdae-55db-8015-9f1f72506836
+		summarizeBy: none
+		sourceColumn: Tratamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Paso
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e360a34d-2227-5ca8-bc21-56f0ba752cf8
+		summarizeBy: none
+		sourceColumn: Paso
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Qué pasó con cada chequeo: sin hallazgos, corregido, tratado o con seudónimo.
+	column Resultado = SWITCH ( TRUE (), Calidad_Datos[Afectados] = 0, "Sin hallazgos", Calidad_Datos[Paso] = 23, "Con seudónimo", Calidad_Datos[Unidad] = "RUC", "Tratado", "Corregido" )
+		dataType: string
+		lineageTag: 80183cee-2092-57f4-ba2e-4bb73ca72fef
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calidad_Datos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Calidad_Datos.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Chequeo", type text}, {"Afectados", Int64.Type}, {"Unidad", type text}, {"Porcentaje_Filas", type number}, {"Tratamiento", type text}, {"Paso", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

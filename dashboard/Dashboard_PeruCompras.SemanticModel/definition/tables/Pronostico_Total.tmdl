@@ -1,0 +1,88 @@
+/// Monto mensual de todos los catálogos, con el pronóstico y su intervalo calculado sobre el total.
+table Pronostico_Total
+	lineageTag: 0d369e42-c6c8-53a0-ac61-b3ced97ff356
+
+	column Periodo
+		dataType: string
+		lineageTag: ee77420d-d57f-5166-a38b-ab93b92d9a75
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: ddaaefd9-6293-5e09-8943-6b0e85cfa4ad
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tipo
+		dataType: string
+		lineageTag: 33234ae8-54f7-5aff-9171-a018c4915959
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto_Real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a901020f-05c6-5764-9777-cb4c08197f02
+		summarizeBy: none
+		sourceColumn: Monto_Real
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Modelo
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1755a83d-3256-5b30-bf0b-042ef8d75e4b
+		summarizeBy: none
+		sourceColumn: Pronostico_Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Estacional
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 63d1897f-3cbb-59f6-b36b-9e04474497bf
+		summarizeBy: none
+		sourceColumn: Pronostico_Estacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Inferior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b1646d49-7d45-5d77-8095-ecd8132282b7
+		summarizeBy: none
+		sourceColumn: Pronostico_Inferior
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pronostico_Superior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2af88d94-693b-5c1a-8504-e43aabbbf46f
+		summarizeBy: none
+		sourceColumn: Pronostico_Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pronostico_Total = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Pronostico_Total.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Periodo", type text}, {"Fecha", type date}, {"Tipo", type text}, {"Monto_Real", type number}, {"Pronostico_Modelo", type number}, {"Pronostico_Estacional", type number}, {"Pronostico_Inferior", type number}, {"Pronostico_Superior", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

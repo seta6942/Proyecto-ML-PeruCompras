@@ -1,0 +1,144 @@
+/// Proveedores con su situación en el padrón RUC. Las personas naturales llevan un seudónimo en lugar de su nombre y RUC.
+table Dim_Proveedor
+	lineageTag: d4d4e728-b3d8-56b9-8a2e-b3bf8bf2925a
+
+	column Proveedor_ID
+		dataType: string
+		lineageTag: 4e7d08b1-80d5-58d6-a6ab-b1e2a023811a
+		summarizeBy: none
+		sourceColumn: Proveedor_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor_Rotulo
+		dataType: string
+		lineageTag: 99501d13-a0e2-5013-99d4-b9189d954087
+		summarizeBy: none
+		sourceColumn: Proveedor_Rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Persona
+		dataType: string
+		lineageTag: 39c5880c-99ef-5790-adbe-9c2f38836b07
+		summarizeBy: none
+		sourceColumn: Tipo_Persona
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_RUC
+		dataType: string
+		lineageTag: 36c55269-9587-5b53-adb7-bee5f8766176
+		summarizeBy: none
+		sourceColumn: Estado_RUC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Condicion_RUC
+		dataType: string
+		lineageTag: 45cb7977-4448-5b17-937f-cefeb7973b20
+		summarizeBy: none
+		sourceColumn: Condicion_RUC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alerta_Proveedor
+		dataType: string
+		lineageTag: 53b416d0-8b62-5372-9ec2-c39296f30332
+		summarizeBy: none
+		sourceColumn: Alerta_Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Contribuyente_Proveedor
+		dataType: string
+		lineageTag: 4ec31800-8c97-510e-90e2-47ef6970c90f
+		summarizeBy: none
+		sourceColumn: Tipo_Contribuyente_Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actividad_Economica_Proveedor
+		dataType: string
+		lineageTag: 1c172a88-bfa7-5a8f-9810-543e46d45bf2
+		summarizeBy: none
+		sourceColumn: Actividad_Economica_Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rango_Trabajadores
+		dataType: string
+		lineageTag: 69ba658e-3497-561d-9bb1-ce676ad51859
+		summarizeBy: none
+		sourceColumn: Rango_Trabajadores
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_Proveedor
+		dataType: string
+		lineageTag: 50a36f34-fd1c-5774-a3ca-6e196433c425
+		summarizeBy: none
+		sourceColumn: Region_Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordenes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5642d217-fa71-5a62-a3cf-e9ccca94b001
+		summarizeBy: none
+		sourceColumn: Ordenes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e2e0a619-a203-5c01-889f-5e97f0e0513d
+		summarizeBy: none
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entidades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 53758060-60fd-509e-8f90-2124a2a92683
+		summarizeBy: none
+		sourceColumn: Entidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primera_Orden
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2fdc3122-cc2e-558d-a9c3-771d625b8b19
+		summarizeBy: none
+		sourceColumn: Primera_Orden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ultima_Orden
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0848d9ad-9222-567c-9ca2-dccf38d4960a
+		summarizeBy: none
+		sourceColumn: Ultima_Orden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Proveedor = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaSalidas & "\Dim_Proveedor.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Proveedor_ID", type text}, {"Proveedor_Rotulo", type text}, {"Tipo_Persona", type text}, {"Estado_RUC", type text}, {"Condicion_RUC", type text}, {"Alerta_Proveedor", type text}, {"Tipo_Contribuyente_Proveedor", type text}, {"Actividad_Economica_Proveedor", type text}, {"Rango_Trabajadores", type text}, {"Region_Proveedor", type text}, {"Ordenes", Int64.Type}, {"Monto", type number}, {"Entidades", Int64.Type}, {"Primera_Orden", type date}, {"Ultima_Orden", type date}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

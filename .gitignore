@@ -12,3 +12,6 @@ Thumbs.db
 Data/**
 !Data/**/
 !Data/**/.gitkeep
+
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

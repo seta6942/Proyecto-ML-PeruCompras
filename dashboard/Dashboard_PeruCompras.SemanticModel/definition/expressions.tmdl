@@ -1,0 +1,5 @@
+/// Carpeta con las tablas que exporta PERUCOMPRAS_ML_Pipeline.py. Se cambia en Transformar datos > Editar parámetros si el proyecto está en otra ruta.
+expression RutaSalidas = "E:\PROYECTOS\Proyecto ML PeruCompras\Outputs\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 41400d06-0591-5576-8042-36f010c69ad8
+
+	annotation PBI_ResultType = Text
